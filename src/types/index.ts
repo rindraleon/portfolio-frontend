@@ -46,6 +46,7 @@ export interface Project {
   technologies: Technology[];
   viewsCount: number;
   publishedAt: string | null;
+  updatedAt?: string;
 }
 
 export interface Skill {

@@ -12,7 +12,7 @@
 import { Link } from 'react-router-dom';
 import { useSiteDataContext } from '@/hooks/useSiteDataContext';
 import { normalizeMediaUrl } from '@/lib/utils';
-import profileImage from '@/assets/images/profile/profile.webp';
+import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 
 const SOCIAL_ICONS = {
   github: Github,
@@ -33,7 +33,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   const fullName = site.siteName;
   const subtitle = profile?.headline || settings?.siteTagline || '';
-  const avatarUrl = normalizeMediaUrl(profile?.avatarUrl) || profileImage;
+  const avatarUrl = normalizeMediaUrl(profile?.avatarUrl) || FALLBACK_PROFILE_IMAGE;
   const cvUrl = normalizeMediaUrl(profile?.cvUrl);
 
   const initials = fullName

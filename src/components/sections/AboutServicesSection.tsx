@@ -2,7 +2,7 @@
 import { Reveal, SectionHeader } from '@/components/common/MotionPrimitives';
 import { hasText } from '@/lib/content';
 import { normalizeMediaUrl } from '@/lib/utils';
-import profileImage from '@/assets/images/profile/profile.webp';
+import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 import type { Profile, SiteSettings } from '@/types';
 
 export function AboutServicesSection({
@@ -14,7 +14,7 @@ export function AboutServicesSection({
 }>) {
   if (!profile) return null;
 
-  const avatar = normalizeMediaUrl(profile.avatarUrl) || profileImage;
+  const avatar = normalizeMediaUrl(profile.avatarUrl) || FALLBACK_PROFILE_IMAGE;
   const displayName = profile.fullName?.trim() || 'Profil';
   const hasBio = Boolean(
     profile.bio?.trim() ||

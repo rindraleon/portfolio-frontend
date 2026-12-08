@@ -11,6 +11,7 @@ import {
   technologiesService,
 } from '@/services';
 import { hasItems, hasText } from '@/lib/content';
+import { buildBreadcrumbNode, buildProjectsCollectionNode } from '@/lib/seo';
 
 export function ProjectsPage() {
   const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: settingsService.getPublic });
@@ -44,12 +45,27 @@ export function ProjectsPage() {
     title: `Tous les projets | ${siteName}`,
     description: hasProjects
       ? 'Catalogue complet des réalisations web, mobile, full-stack et architecture logicielle.'
-      : undefined,
+      : 'Aucun projet n’est publié pour le moment dans le catalogue de Rindra Léon.',
     canonicalPath: '/projets',
     siteUrl: settings?.siteUrl,
     ogImage: settings?.ogImageUrl,
     robotsIndex: hasProjects ? (settings?.robotsIndex ?? true) : false,
     robotsFollow: settings?.robotsFollow ?? true,
+    siteName,
+    jsonLd: [
+      buildProjectsCollectionNode({
+        projects,
+        siteName,
+        siteUrl: settings?.siteUrl,
+      }),
+      buildBreadcrumbNode(
+        [
+          { name: 'Accueil', path: '/' },
+          { name: 'Projets', path: '/projets' },
+        ],
+        settings?.siteUrl,
+      ),
+    ],
   });
 
   if (projectsQuery.isLoading) {
@@ -71,7 +87,9 @@ export function ProjectsPage() {
           Retour à l’accueil
         </Link>
         <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-16 text-center">
-          <p className="font-display text-xl font-semibold text-white">Aucun projet publié pour le moment.</p>
+          <h1 className="font-display text-xl font-semibold text-white">
+            Aucun projet publié pour le moment.
+          </h1>
           <p className="mt-2 text-sm text-zinc-400">Les réalisations apparaîtront ici dès qu’elles seront disponibles.</p>
         </div>
       </div>

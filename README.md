@@ -47,6 +47,12 @@ npm test           # Tests Vitest + Testing Library
 npm run build      # Build production Vite (dist/)
 ```
 
+Le build génère `dist/sitemap.xml` et `dist/robots.txt`. Pour inclure automatiquement les URL des études de cas publiées, configurez `SITEMAP_API_URL` (ou `VITE_API_BASE_URL`) avec l’URL HTTP(S) absolue de l’API publique; l’API doit être accessible pendant le build. Sans API publique accessible, seules les routes publiques statiques `/` et `/projets` sont inscrites au sitemap. `VITE_SITE_URL` doit correspondre au domaine canonique de production.
+
+La barre de contact utilise l’adresse e-mail, le téléphone et LinkedIn du profil public. `VITE_WHATSAPP_NUMBER` permet de remplacer le numéro de profil et `VITE_FACEBOOK_URL` active Facebook uniquement si une page officielle est réellement configurée.
+
+Le frontend reste une SPA Vite : les métadonnées des pages de projets sont définies côté client après le chargement de l’application. Google peut rendre le JavaScript, mais le rendu serveur/prérendu est nécessaire pour garantir des métadonnées initiales propres aux projets et un véritable statut HTTP 404 pour les slugs inexistants; la réécriture SPA actuelle renvoie l’application avec HTTP 200 pour ces routes.
+
 ### Déploiement Vercel / Docker
 - **Vercel** (`https://rindra-leon.vercel.app`) : `vercel.json` inclus (rewrites SPA + headers de sécurité). Définir `VITE_API_BASE_URL=https://votre-api/api/v1` et `VITE_SITE_URL=https://rindra-leon.vercel.app`.
 - **Docker** : `Dockerfile` multi-stage + `nginx.conf` SPA inclus.
