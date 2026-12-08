@@ -10,6 +10,7 @@ import { useSeo } from '@/hooks/useSeo';
 import { useSiteDataContext } from '@/hooks/useSiteDataContext';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { projectsService, settingsService } from '@/services';
+import { buildBreadcrumbNode, buildProjectNode } from '@/lib/seo';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -28,26 +29,31 @@ export function ProjectDetailPage() {
   useSeo({
     title: project
       ? `${project.title} | ${site.siteName}`
-      : 'Projet | Portfolio',
-    description: project?.shortDescription || settings?.seoDescription,
+      : `Étude de cas | ${site.siteName}`,
+    description:
+      project?.shortDescription ||
+      'Cette étude de cas est introuvable ou n’est plus publiée.',
     canonicalPath: `/projets/${slug}`,
     siteUrl: settings?.siteUrl,
     ogImage: project?.coverImageUrl || settings?.ogImageUrl,
     ogType: 'article',
-    robotsIndex: settings?.robotsIndex ?? true,
+    robotsIndex: Boolean(project) && (settings?.robotsIndex ?? true),
     robotsFollow: settings?.robotsFollow ?? true,
     jsonLdId: 'project-jsonld',
+    publishedTime: project?.publishedAt,
+    modifiedTime: project?.updatedAt,
     jsonLd: project
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'CreativeWork',
-          name: project.title,
-          description: project.shortDescription,
-          datePublished: project.publishedAt || project.year,
-          image: project.coverImageUrl || undefined,
-          url: project.demoUrl || project.githubUrl || undefined,
-          keywords: project.technologies.map((t) => t.name).join(', '),
-        }
+      ? [
+          buildProjectNode(project, settings?.siteUrl),
+          buildBreadcrumbNode(
+            [
+              { name: 'Accueil', path: '/' },
+              { name: 'Projets', path: '/projets' },
+              { name: project.title, path: `/projets/${project.slug}` },
+            ],
+            settings?.siteUrl,
+          ),
+        ]
       : null,
   });
 

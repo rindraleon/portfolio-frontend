@@ -9,6 +9,7 @@
       content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes en TypeScript, React, NestJS et Flutter."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#08090a" />
     <script>
       (function () {
@@ -34,16 +35,62 @@
         }
       })();
     </script>
-    <link rel="canonical" href="https://rindra-leon.vercel.app/" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <link rel="alternate" hreflang="fr" href="%VITE_SITE_URL%/" />
+    <link rel="alternate" hreflang="x-default" href="%VITE_SITE_URL%/" />
+    <meta name="author" content="Rindra Léon" />
+    <meta property="og:site_name" content="Rindra Léon — Portfolio" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:url" content="https://rindra-leon.vercel.app/" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/images/profile.webp" />
+    <meta property="og:image:secure_url" content="%VITE_SITE_URL%/images/profile.webp" />
+    <meta property="og:image:alt" content="Rindra Léon, développeur frontend et full-stack" />
     <meta property="og:title" content="Rindra Léon — Développeur Frontend &amp; Full-stack | Portfolio" />
     <meta
       property="og:description"
       content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rindra Léon — Développeur Frontend &amp; Full-stack | Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes en TypeScript, React, NestJS et Flutter."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/images/profile.webp" />
+    <meta name="twitter:image:alt" content="Rindra Léon, développeur frontend et full-stack" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "%VITE_SITE_URL%/#website",
+            "url": "%VITE_SITE_URL%/",
+            "name": "Rindra Léon — Portfolio",
+            "inLanguage": "fr-FR",
+            "publisher": { "@id": "%VITE_SITE_URL%/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "%VITE_SITE_URL%/#person",
+            "name": "Rindra Léon",
+            "jobTitle": "Développeur Frontend & Full-stack",
+            "url": "%VITE_SITE_URL%/"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "%VITE_SITE_URL%/#profilepage",
+            "url": "%VITE_SITE_URL%/",
+            "name": "Rindra Léon — Portfolio",
+            "inLanguage": "fr-FR",
+            "isPartOf": { "@id": "%VITE_SITE_URL%/#website" },
+            "about": { "@id": "%VITE_SITE_URL%/#person" },
+            "mainEntity": { "@id": "%VITE_SITE_URL%/#person" }
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

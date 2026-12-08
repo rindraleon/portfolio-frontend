@@ -1,7 +1,7 @@
 import { MetalSignetCta, type MetalSignetAction } from '@/components/ui/metal-signet-cta';
 import { hasItems, hasText } from '@/lib/content';
 import { normalizeMediaUrl } from '@/lib/utils';
-import profileImage from '@/assets/images/profile/profile.webp';
+import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 import type { Profile, SiteSettings } from '@/types';
 
 export function HeroSection({
@@ -18,7 +18,7 @@ export function HeroSection({
   if (!profile || !hasText(profile.fullName)) return null;
 
   const bgUrl = normalizeMediaUrl(profile.heroBackgroundUrl);
-  const avatarUrl = normalizeMediaUrl(profile.avatarUrl) || profileImage;
+  const avatarUrl = normalizeMediaUrl(profile.avatarUrl) || FALLBACK_PROFILE_IMAGE;
   const cvUrl = normalizeMediaUrl(profile.cvUrl);
   const showAvailability = (settings?.showAvailability ?? true) && profile.isAvailable && hasText(profile.availabilityText);
 

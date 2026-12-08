@@ -5,7 +5,7 @@ import { buttonVariants } from '@/components/ui/button-variants';
 import { useTheme } from '@/hooks/theme';
 import { useSiteDataContext } from '@/hooks/useSiteDataContext';
 import { cn, normalizeMediaUrl } from '@/lib/utils';
-import profileImage from '@/assets/images/profile/profile.webp';
+import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,7 +15,7 @@ export function Navbar() {
   const site = useSiteDataContext();
   const fullName = site.siteName;
   const resolvedCv = normalizeMediaUrl(site.profile?.cvUrl);
-  const resolvedAvatar = normalizeMediaUrl(site.profile?.avatarUrl) || profileImage;
+  const resolvedAvatar = normalizeMediaUrl(site.profile?.avatarUrl) || FALLBACK_PROFILE_IMAGE;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

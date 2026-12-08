@@ -6,6 +6,7 @@ import { CoreSpinLoader } from '@/components/ui/core-spin-loader';
 import { ProjectsExplorer } from '@/components/common/ProjectsExplorer';
 import { ScrollProgressAndTop } from '@/components/common/ScrollProgressAndTop';
 import { Footer } from '@/components/Layout/Footer';
+import { SocialContactBar } from '@/components/contact/SocialContactBar';
 import { Navbar } from '@/components/Layout/Navbar';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { ExperienceEducationSection } from '@/components/sections/ExperienceEducationSection';
@@ -259,6 +260,30 @@ describe('ContactSection', () => {
       />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe('SocialContactBar', () => {
+  it('shows only contact methods with configured destinations in the required order', () => {
+    const profile = makeProfile({
+      email: 'contact@example.test',
+      phone: '+261 34 00 00 000',
+      linkedinUrl: 'https://www.linkedin.com/in/example',
+    });
+    const site = makeSiteData({ profile });
+    renderWithSite(<SocialContactBar />, site);
+
+    const links = screen.getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+      'Email',
+      'WhatsApp',
+      'LinkedIn',
+    ]);
+    expect(links[0]).toHaveAttribute('href', 'mailto:contact@example.test');
+    expect(links[1]).toHaveAttribute('href', 'https://wa.me/261340000000');
+    expect(links[1]).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(links[2]).toHaveAttribute('href', 'https://www.linkedin.com/in/example');
+    expect(screen.queryByRole('link', { name: 'Facebook' })).not.toBeInTheDocument();
   });
 });
 

@@ -11,6 +11,11 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { SkillsAndTechSection } from '@/components/sections/SkillsAndTechSection';
 import { useSeo } from '@/hooks/useSeo';
 import { useSiteDataContext } from '@/hooks/useSiteDataContext';
+import {
+  buildPersonNode,
+  buildProfilePageNode,
+  buildWebSiteNode,
+} from '@/lib/seo';
 
 export function HomePage() {
   const site = useSiteDataContext();
@@ -23,7 +28,10 @@ export function HomePage() {
     title:
       settings?.seoTitle ||
       `${profile?.fullName || 'Portfolio'} — ${profile?.headline || 'Développeur Full-Stack'}`,
-    description: settings?.seoDescription || profile?.heroTagline,
+    description:
+      settings?.seoDescription ||
+      profile?.heroTagline ||
+      'Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes.',
     keywords: settings?.seoKeywords,
     canonicalPath: '/',
     siteUrl,
@@ -32,22 +40,11 @@ export function HomePage() {
     robotsIndex: settings?.robotsIndex ?? true,
     robotsFollow: settings?.robotsFollow ?? true,
     twitterHandle: settings?.twitterHandle,
-    jsonLd: profile
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: profile.fullName,
-          jobTitle: profile.headline,
-          description: profile.heroTagline,
-          email: `mailto:${profile.email}`,
-          url: siteUrl,
-          sameAs: [profile.githubUrl, profile.linkedinUrl, profile.twitterUrl].filter(Boolean),
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: profile.location,
-          },
-        }
-      : null,
+    jsonLd: [
+      buildPersonNode(profile, siteUrl),
+      buildWebSiteNode(site.siteName, siteUrl),
+      buildProfilePageNode(site.siteName, siteUrl),
+    ],
   });
 
   if (site.isCoreLoading) return <LoadingState />;

@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /back-office
+
+Sitemap: https://rindra-leon.vercel.app/sitemap.xml
