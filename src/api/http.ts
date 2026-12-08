@@ -1,7 +1,9 @@
 import type { ApiEnvelope } from '@/types';
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-export const API_BASE = RAW_BASE ? `${RAW_BASE}` : '/api/v1';
+const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/$/, '');
+export const API_BASE = RAW_BASE
+  ? `${RAW_BASE.replace(/\/api(?:\/v1)?$/i, '')}/api/v1`
+  : '/api/v1';
 
 export class ApiError extends Error {
   statusCode: number;
@@ -53,7 +55,16 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     body: requestBody,
   });
 
-  const payload = (await response.json().catch(() => null)) as ApiEnvelope<T> | null;
+  const text = await response.text();
+  const contentType = response.headers.get('content-type') ?? '';
+  let payload: ApiEnvelope<T> | null = null;
+  if (text) {
+    try {
+      payload = JSON.parse(text) as ApiEnvelope<T>;
+    } catch {
+      payload = null;
+    }
+  }
 
   if (!response.ok) {
     const rawMsg = payload?.message;
@@ -61,6 +72,15 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
       ? rawMsg.join(' ')
       : rawMsg || `Erreur API (${response.status})`;
     throw new ApiError(message, response.status, payload);
+  }
+
+  if (!payload) {
+    throw new ApiError(
+      contentType.includes('text/html')
+        ? 'Réponse non valide reçue de l’API. Vérifiez la configuration VITE_API_BASE_URL.'
+        : 'Réponse API illisible ou vide.',
+      response.status,
+    );
   }
 
   return (payload?.data ?? null) as T;
