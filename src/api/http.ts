@@ -1,6 +1,12 @@
 import type { ApiEnvelope } from '@/types';
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/$/, '');
+const RAW_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  ''
+)
+  .trim()
+  .replace(/\/$/, '');
 export const API_BASE = RAW_BASE
   ? `${RAW_BASE.replace(/\/api(?:\/v1)?$/i, '')}/api/v1`
   : '/api/v1';
