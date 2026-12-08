@@ -40,7 +40,7 @@ export function SocialContactBar() {
   return (
     <nav
       aria-label="Contacts rapides"
-      className="fixed top-1/2 right-3 z-50 flex -translate-y-1/2 flex-col gap-2 rounded-full border border-white/10 bg-black/45 p-1.5 shadow-lg shadow-black/20 backdrop-blur-md sm:right-4 sm:gap-2.5 sm:p-2"
+      className="fixed top-1/2 right-3 z-50 flex -translate-y-1/2 flex-col gap-2 bg-transparent sm:right-4 sm:gap-2.5"
     >
       {destinations.map(({ channel, href, external }) => (
         <a
@@ -50,7 +50,7 @@ export function SocialContactBar() {
           title={LABELS[channel]}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
-          className={`group relative flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition duration-200 hover:-translate-x-0.5 hover:scale-105 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 motion-reduce:transform-none sm:size-12 ${COLORS[channel]}`}
+          className={`group relative flex size-11 items-center justify-center rounded-full border border-transparent bg-transparent transition duration-200 hover:-translate-x-0.5 hover:scale-105 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 motion-reduce:transform-none sm:size-12 ${COLORS[channel]}`}
         >
           <ChannelIcon channel={channel} />
           <span
