@@ -30,7 +30,11 @@ export function getContactDestinations(profile: Profile | undefined): ContactDes
     phoneDigits(import.meta.env.VITE_WHATSAPP_NUMBER) || phoneDigits(profile?.phone);
 
   if (email) {
-    destinations.push({ channel: 'email', href: `mailto:${email}`, external: false });
+    destinations.push({
+      channel: 'email',
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`,
+      external: true,
+    });
   }
   if (whatsappNumber) {
     destinations.push({

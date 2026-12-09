@@ -1,11 +1,10 @@
 ﻿import { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { useTheme } from '@/hooks/theme';
 import { useSiteDataContext } from '@/hooks/useSiteDataContext';
-import { cn, normalizeMediaUrl } from '@/lib/utils';
-import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
+import { cn, normalizeMediaUrl, FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +13,6 @@ export function Navbar() {
   const location = useLocation();
   const site = useSiteDataContext();
   const fullName = site.siteName;
-  const resolvedCv = normalizeMediaUrl(site.profile?.cvUrl);
   const resolvedAvatar = normalizeMediaUrl(site.profile?.avatarUrl) || FALLBACK_PROFILE_IMAGE;
 
   useEffect(() => {
@@ -41,7 +39,7 @@ export function Navbar() {
     ...(site.hasProjects ? [{ to: '/projets', label: 'Catalogue' }] : []),
     ...site.sections,
   ];
-  const hasHeaderActions = Boolean((site.hasCv && resolvedCv) || site.hasContact);
+  const hasHeaderActions = site.hasContact;
   const hasMobileNav = navLinks.length > 0 || hasHeaderActions;
 
   return (
@@ -91,22 +89,7 @@ export function Navbar() {
         )}
 
         {hasHeaderActions && (
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
-          {site.hasCv && resolvedCv && (
-            <a
-              href={resolvedCv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: 'outline', size: 'sm' }),
-                'whitespace-nowrap xl:h-10 xl:px-5',
-              )}
-            >
-              <Download className="size-3.5" />
-              CV PDF
-            </a>
-          )}
-          {site.hasContact && (
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
             <Link
               to="/#contact"
               className={cn(
@@ -116,31 +99,32 @@ export function Navbar() {
             >
               Discuter d’un projet
             </Link>
-          )}
-        </div>
+          </div>
         )}
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'}
-          title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
-          className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0')}
-        >
-          {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
-        </button>
-
-        {hasMobileNav && (
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-label="Menu de navigation"
-            className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0 lg:hidden')}
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'}
+            title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+            className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0')}
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
           </button>
-        )}
+
+          {hasMobileNav && (
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-label="Menu de navigation"
+              className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'shrink-0 lg:hidden')}
+            >
+              {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          )}
+        </div>
       </div>
 
       {mobileOpen && hasMobileNav && (
@@ -165,26 +149,13 @@ export function Navbar() {
           )}
           {hasHeaderActions && (
             <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
-              {site.hasCv && resolvedCv && (
-                <a
-                  href={resolvedCv}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: 'outline', size: 'default' })}
-                >
-                  <Download className="size-4" />
-                  Télécharger mon CV
-                </a>
-              )}
-              {site.hasContact && (
-                <Link
-                  to="/#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className={buttonVariants({ variant: 'default', size: 'default' })}
-                >
-                  Me contacter
-                </Link>
-              )}
+              <Link
+                to="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className={buttonVariants({ variant: 'default', size: 'default' })}
+              >
+                Me contacter
+              </Link>
             </div>
           )}
         </nav>
