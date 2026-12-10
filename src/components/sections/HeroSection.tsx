@@ -1,7 +1,6 @@
 import { MetalSignetCta, type MetalSignetAction } from '@/components/ui/metal-signet-cta';
 import { hasItems, hasText } from '@/lib/content';
-import { normalizeMediaUrl } from '@/lib/utils';
-import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
+import { normalizeMediaUrl , FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 import type { Profile, SiteSettings } from '@/types';
 
 export function HeroSection({
@@ -45,8 +44,10 @@ export function HeroSection({
       eyebrow={hasText(profile.headline) ? profile.headline : undefined}
       availabilityText={showAvailability ? profile.availabilityText : undefined}
       showAvailability={showAvailability}
-      titlePrefix="Bonjour, je suis"
-      titleAccent={profile.fullName}
+      // titlePrefix="Bonjour, je suis"
+      // titleAccent={profile.fullName}
+      titlePrefix="Je transforme vos idées en"
+      titleAccent="solutions numériques."
       description={hasText(profile.heroTagline) ? profile.heroTagline : ''}
       avatarUrl={avatarUrl || undefined}
       avatarAlt={profile.fullName}
