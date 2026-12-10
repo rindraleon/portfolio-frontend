@@ -484,10 +484,10 @@ export function MetalSignetCta({
                 )}
               </div>
 
-              <h1 className="font-display text-[2.2rem] leading-[1.06] font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[74px]">
-                {titlePrefix}
+              <h1 className="font-display text-2xl leading-[1.06] font-bold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[44px]">
+                <span className="whitespace-nowrap">{titlePrefix}</span>
                 <br />
-                <span className="italic text-gradient-emerald">{titleAccent}.</span>
+                <span className="whitespace-nowrap italic text-gradient-emerald">{titleAccent}.</span>
               </h1>
 
               {description && (
