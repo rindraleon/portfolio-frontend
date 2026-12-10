@@ -1,7 +1,6 @@
 import { MetalSignetCta, type MetalSignetAction } from '@/components/ui/metal-signet-cta';
 import { hasItems, hasText } from '@/lib/content';
-import { normalizeMediaUrl } from '@/lib/utils';
-import { FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
+import { normalizeMediaUrl , FALLBACK_PROFILE_IMAGE } from '@/lib/utils';
 import type { Profile, SiteSettings } from '@/types';
 
 export function HeroSection({
