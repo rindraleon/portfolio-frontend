@@ -47,7 +47,7 @@ export function HeroSection({
       // titlePrefix="Bonjour, je suis"
       // titleAccent={profile.fullName}
       titlePrefix="Je transforme vos idées en"
-      titleAccent="solutions numériques."
+      titleAccent="solutions numériques"
       description={hasText(profile.heroTagline) ? profile.heroTagline : ''}
       avatarUrl={avatarUrl || undefined}
       avatarAlt={profile.fullName}
