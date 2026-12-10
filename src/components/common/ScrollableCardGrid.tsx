@@ -141,7 +141,7 @@ const ScrollableCardGrid: React.FC<ScrollableCardGridProps> = ({
           tabIndex={isScrollable ? 0 : -1}
           aria-label={ariaLabel}
           className={cn(
-            'flex touch-pan-x overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth pb-4 motion-reduce:scroll-auto',
+            'flex touch-auto overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth pb-4 motion-reduce:scroll-auto',
             'snap-x snap-proximity',
             '[-webkit-overflow-scrolling:touch]',
             'gap-4 sm:gap-5 lg:gap-6',
