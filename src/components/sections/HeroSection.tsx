@@ -45,8 +45,10 @@ export function HeroSection({
       eyebrow={hasText(profile.headline) ? profile.headline : undefined}
       availabilityText={showAvailability ? profile.availabilityText : undefined}
       showAvailability={showAvailability}
-      titlePrefix="Bonjour, je suis"
-      titleAccent={profile.fullName}
+      // titlePrefix="Bonjour, je suis"
+      // titleAccent={profile.fullName}
+      titlePrefix="Je transforme vos idées en"
+      titleAccent="solutions numériques."
       description={hasText(profile.heroTagline) ? profile.heroTagline : ''}
       avatarUrl={avatarUrl || undefined}
       avatarAlt={profile.fullName}
