@@ -79,9 +79,20 @@ async function fetchPublishedProjects() {
     url.searchParams.set('limit', '100');
     url.searchParams.set('page', String(page));
 
-    const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+    let response;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+    } catch (error) {
+      const reason = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      console.warn(`Sitemap: projects API request failed; continuing with static routes only. ${reason}`);
+      return [];
+    }
+
     if (!response.ok) {
-      throw new Error(`Public projects API returned HTTP ${response.status}`);
+      console.warn(
+        `Sitemap: projects API returned HTTP ${response.status}; continuing with static routes only.`,
+      );
+      return [];
     }
 
     const payload = await response.json();
