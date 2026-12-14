@@ -43,13 +43,12 @@ export function ProjectsPage() {
 
   useSeo({
     title: `Tous les projets | ${siteName}`,
-    description: hasProjects
-      ? 'Catalogue complet des réalisations web, mobile, full-stack et architecture logicielle.'
-      : 'Aucun projet n’est publié pour le moment dans le catalogue de Rindra Léon.',
+    description:
+      'Catalogue complet des réalisations web, mobile, full-stack et architecture logicielle de Rindra Léon.',
     canonicalPath: '/projets',
     siteUrl: settings?.siteUrl,
     ogImage: settings?.ogImageUrl,
-    robotsIndex: hasProjects ? (settings?.robotsIndex ?? true) : false,
+    robotsIndex: settings?.robotsIndex ?? true,
     robotsFollow: settings?.robotsFollow ?? true,
     siteName,
     jsonLd: [

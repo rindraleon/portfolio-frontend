@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { Layout } from '@/components/Layout/Layout';
 import { useTheme } from '@/hooks/theme';
@@ -21,6 +21,11 @@ const queryClient = new QueryClient({
   },
 });
 
+function RedirectWithStatus({ to, status }: Readonly<{ to: string; status: '301' | '302' }>) {
+  const location = useLocation();
+  return <Navigate to={to} replace state={{ from: location.pathname, redirectStatus: status }} />;
+}
+
 function AppShell() {
   const site = useSiteData();
 
@@ -30,12 +35,21 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projets" element={<ProjectsPage />} />
+          <Route path="/projets/" element={<RedirectWithStatus to="/projets" status="301" />} />
           <Route path="/projets/:slug" element={<ProjectDetailPage />} />
+          <Route path="/projets/:slug/" element={<ProjectSlugRedirect />} />
+          <Route path="/index.html" element={<RedirectWithStatus to="/" status="301" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
     </SiteDataContext.Provider>
   );
+}
+
+function ProjectSlugRedirect() {
+  const location = useLocation();
+  const to = location.pathname.replace(/\/+$/, '') || '/projets';
+  return <Navigate to={to} replace state={{ from: location.pathname, redirectStatus: '301' }} />;
 }
 
 export default function App() {
