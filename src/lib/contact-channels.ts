@@ -32,8 +32,8 @@ export function getContactDestinations(profile: Profile | undefined): ContactDes
   if (email) {
     destinations.push({
       channel: 'email',
-      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`,
-      external: true,
+      href: `mailto:${email}`,
+      external: false,
     });
   }
   if (whatsappNumber) {
