@@ -1,6 +1,6 @@
 ﻿import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ApiError } from '@/api/http';
 import { ErrorState, LoadingState } from '@/components/common/LoadingState';
 import { ProjectCaseStudyBody } from '@/components/projects/ProjectCaseStudyBody';
@@ -14,6 +14,7 @@ import { buildBreadcrumbNode, buildProjectNode } from '@/lib/seo';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
+  const location = useLocation();
   const site = useSiteDataContext();
   const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: settingsService.getPublic });
   const projectQuery = useQuery({
@@ -29,16 +30,16 @@ export function ProjectDetailPage() {
   useSeo({
     title: project
       ? `${project.title} | ${site.siteName}`
-      : `Étude de cas | ${site.siteName}`,
+      : `Projet introuvable | ${site.siteName}`,
     description:
       project?.shortDescription ||
-      'Cette étude de cas est introuvable ou n’est plus publiée.',
-    canonicalPath: `/projets/${slug}`,
+      "Ce projet n'existe pas, a été retiré ou n'est plus disponible.",
+    canonicalPath: project ? `/projets/${project.slug}` : location.pathname,
     siteUrl: settings?.siteUrl,
     ogImage: project?.coverImageUrl || settings?.ogImageUrl,
-    ogType: 'article',
+    ogType: project ? 'article' : 'website',
     robotsIndex: Boolean(project) && (settings?.robotsIndex ?? true),
-    robotsFollow: settings?.robotsFollow ?? true,
+    robotsFollow: project ? (settings?.robotsFollow ?? true) : false,
     jsonLdId: 'project-jsonld',
     publishedTime: project?.publishedAt,
     modifiedTime: project?.updatedAt,

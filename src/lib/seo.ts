@@ -1,4 +1,4 @@
-import type { Profile, Project } from '@/types';
+﻿import type { Profile, Project } from '@/types';
 
 export const DEFAULT_SITE_URL = 'https://rindra-leon.vercel.app';
 export const DEFAULT_OG_IMAGE_PATH = '/images/profile.webp';
