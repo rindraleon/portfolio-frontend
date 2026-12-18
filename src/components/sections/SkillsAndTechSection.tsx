@@ -3,193 +3,83 @@ import { Reveal, SectionHeader } from '@/components/common/MotionPrimitives';
 import { hasText } from '@/lib/content';
 import type { Skill, Technology } from '@/types';
 
-type GroupTheme = {
+type TechnologyGroup = {
+  id: string;
+  label: string;
   dotClass: string;
   headingClass: string;
   badgeClass: string;
-};
-
-type TechnologyGroup = GroupTheme & {
-  id: string;
-  label: string;
   technologies: Technology[];
 };
 
-type SkillGroup = {
-  id: string;
-  label: string;
-  skills: Skill[];
-};
-
-type CanonicalCategory = {
-  key: string;
-  label: string;
-};
-
-const GROUP_THEMES: GroupTheme[] = [
+const TECHNOLOGY_GROUPS: Omit<TechnologyGroup, 'technologies'>[] = [
   {
+    id: 'web',
+    label: 'Interfaces web',
     dotClass: 'bg-emerald-400',
     headingClass: 'text-emerald-300',
     badgeClass: 'hover:border-emerald-400/35 hover:bg-emerald-400/5',
   },
   {
+    id: 'languages',
+    label: 'Langages de programmation',
     dotClass: 'bg-sky-400',
     headingClass: 'text-sky-300',
     badgeClass: 'hover:border-sky-400/35 hover:bg-sky-400/5',
   },
   {
+    id: 'backend',
+    label: 'Backend & API',
     dotClass: 'bg-orange-400',
     headingClass: 'text-orange-300',
     badgeClass: 'hover:border-orange-400/35 hover:bg-orange-400/5',
   },
   {
+    id: 'databases',
+    label: 'Bases de données',
     dotClass: 'bg-violet-400',
     headingClass: 'text-violet-300',
     badgeClass: 'hover:border-violet-400/35 hover:bg-violet-400/5',
   },
   {
+    id: 'orm',
+    label: 'ORM & accès aux données',
     dotClass: 'bg-amber-400',
     headingClass: 'text-amber-300',
     badgeClass: 'hover:border-amber-400/35 hover:bg-amber-400/5',
   },
   {
+    id: 'mobile',
+    label: 'Développement mobile',
     dotClass: 'bg-indigo-400',
     headingClass: 'text-indigo-300',
     badgeClass: 'hover:border-indigo-400/35 hover:bg-indigo-400/5',
   },
   {
+    id: 'tools',
+    label: 'Outils de développement',
     dotClass: 'bg-cyan-400',
     headingClass: 'text-cyan-300',
     badgeClass: 'hover:border-cyan-400/35 hover:bg-cyan-400/5',
   },
-  {
-    dotClass: 'bg-rose-400',
-    headingClass: 'text-rose-300',
-    badgeClass: 'hover:border-rose-400/35 hover:bg-rose-400/5',
-  },
 ];
 
-const OTHER_THEME: GroupTheme = {
-  dotClass: 'bg-zinc-400',
-  headingClass: 'text-zinc-400',
-  badgeClass: 'hover:border-white/20 hover:bg-white/[0.06]',
+const TECHNOLOGY_GROUP_BY_NAME: Record<string, string> = {
+  react: 'web',
+  'next.js': 'web',
+  angular: 'web',
+  'tailwind css': 'web',
+  typescript: 'languages',
+  php: 'languages',
+  nestjs: 'backend',
+  postgresql: 'databases',
+  mariadb: 'databases',
+  mysql: 'databases',
+  typeorm: 'orm',
+  flutter: 'mobile',
+  'react native': 'mobile',
+  vite: 'tools',
 };
-
-const CATEGORY_ALIASES: Record<string, CanonicalCategory> = {
-  frontend: { key: 'frontend', label: 'Frontend' },
-  'front end': { key: 'frontend', label: 'Frontend' },
-  'interface web': { key: 'frontend', label: 'Frontend' },
-  'interfaces web': { key: 'frontend', label: 'Frontend' },
-  'developpement frontend': { key: 'frontend', label: 'Frontend' },
-
-  backend: { key: 'backend', label: 'Backend' },
-  'back end': { key: 'backend', label: 'Backend' },
-  api: { key: 'backend', label: 'Backend' },
-  'backend api': { key: 'backend', label: 'Backend' },
-  'backend et api': { key: 'backend', label: 'Backend' },
-  'backend and api': { key: 'backend', label: 'Backend' },
-
-  langage: { key: 'languages', label: 'Langages' },
-  langages: { key: 'languages', label: 'Langages' },
-  'langage de programmation': { key: 'languages', label: 'Langages' },
-  'langages de programmation': { key: 'languages', label: 'Langages' },
-  'programming language': { key: 'languages', label: 'Langages' },
-  'programming languages': { key: 'languages', label: 'Langages' },
-
-  'base de donnee': { key: 'databases', label: 'Bases de données' },
-  'base de donnees': { key: 'databases', label: 'Bases de données' },
-  'bases de donnee': { key: 'databases', label: 'Bases de données' },
-  'bases de donnees': { key: 'databases', label: 'Bases de données' },
-  bdd: { key: 'databases', label: 'Bases de données' },
-  database: { key: 'databases', label: 'Bases de données' },
-  databases: { key: 'databases', label: 'Bases de données' },
-
-  orm: { key: 'orm', label: 'ORM' },
-  'orm acces aux donnees': { key: 'orm', label: 'ORM' },
-  'orm et acces aux donnees': { key: 'orm', label: 'ORM' },
-
-  mobile: { key: 'mobile', label: 'Mobile' },
-  'developpement mobile': { key: 'mobile', label: 'Mobile' },
-
-  devops: { key: 'devops', label: 'DevOps' },
-
-  infra: { key: 'infrastructure', label: 'Infrastructure' },
-  infrastructure: { key: 'infrastructure', label: 'Infrastructure' },
-
-  outil: { key: 'tools', label: 'Outils' },
-  outils: { key: 'tools', label: 'Outils' },
-  'outils de developpement': { key: 'tools', label: 'Outils' },
-  tool: { key: 'tools', label: 'Outils' },
-  tools: { key: 'tools', label: 'Outils' },
-
-  'ui ux': { key: 'design', label: 'Design & UI/UX' },
-  'design ui ux': { key: 'design', label: 'Design & UI/UX' },
-  'design et ui ux': { key: 'design', label: 'Design & UI/UX' },
-};
-
-function normalizeCategoryKey(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-function resolveCategory(rawCategory?: string | null): CanonicalCategory {
-  const label = rawCategory?.trim().replace(/\s+/g, ' ');
-  if (!label) return { key: 'autres', label: 'Autres' };
-
-  const normalized = normalizeCategoryKey(label);
-  return CATEGORY_ALIASES[normalized] ?? { key: normalized || 'autres', label };
-}
-
-function getTheme(key: string): GroupTheme {
-  if (!key || key === 'autres') return OTHER_THEME;
-
-  let hash = 0;
-  for (let index = 0; index < key.length; index += 1) {
-    hash = (hash * 31 + key.charCodeAt(index)) >>> 0;
-  }
-  return GROUP_THEMES[hash % GROUP_THEMES.length];
-}
-
-function groupSkills(skills: Skill[]): SkillGroup[] {
-  const groups = new Map<string, SkillGroup>();
-
-  skills.forEach((skill) => {
-    const category = resolveCategory(skill.category);
-    let group = groups.get(category.key);
-    if (!group) {
-      group = { id: category.key, label: category.label, skills: [] };
-      groups.set(category.key, group);
-    }
-    group.skills.push(skill);
-  });
-
-  return Array.from(groups.values());
-}
-
-function groupTechnologies(technologies: Technology[]): TechnologyGroup[] {
-  const groups = new Map<string, TechnologyGroup>();
-
-  technologies.forEach((tech) => {
-    const category = resolveCategory(tech.category);
-    let group = groups.get(category.key);
-    if (!group) {
-      group = {
-        id: category.key,
-        label: category.label,
-        ...getTheme(category.key),
-        technologies: [],
-      };
-      groups.set(category.key, group);
-    }
-    group.technologies.push(tech);
-  });
-
-  return Array.from(groups.values());
-}
 
 export function SkillsAndTechSection({
   skills,
@@ -203,8 +93,44 @@ export function SkillsAndTechSection({
 
   if (validSkills.length === 0 && validTechnologies.length === 0) return null;
 
-  const skillGroups = groupSkills(validSkills);
-  const technologyGroups = groupTechnologies(validTechnologies);
+  const groupedSkills = validSkills.reduce<Record<string, Skill[]>>((acc, skill) => {
+    const key = skill.category?.trim() || 'Autres';
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(skill);
+    return acc;
+  }, {});
+
+  const groupedTechnologies = new Map<string, TechnologyGroup>(
+    TECHNOLOGY_GROUPS.map((group) => [group.id, { ...group, technologies: [] }]),
+  );
+  validTechnologies.forEach((tech) => {
+    const groupId = TECHNOLOGY_GROUP_BY_NAME[tech.name.trim().toLowerCase()];
+    const group = groupId ? groupedTechnologies.get(groupId) : undefined;
+
+    if (group) {
+      group.technologies.push(tech);
+      return;
+    }
+
+    const category = tech.category?.trim() || 'Autres';
+    const fallbackId = `other:${category.toLowerCase()}`;
+    let fallbackGroup = groupedTechnologies.get(fallbackId);
+    if (!fallbackGroup) {
+      fallbackGroup = {
+        id: fallbackId,
+        label: category,
+        dotClass: 'bg-zinc-400',
+        headingClass: 'text-zinc-400',
+        badgeClass: 'hover:border-white/20 hover:bg-white/[0.06]',
+        technologies: [],
+      };
+      groupedTechnologies.set(fallbackId, fallbackGroup);
+    }
+    fallbackGroup.technologies.push(tech);
+  });
+  const visibleTechnologyGroups = Array.from(groupedTechnologies.values()).filter(
+    (group) => group.technologies.length > 0,
+  );
 
   return (
     <section id="competences" className="border-t border-white/8 py-16 sm:py-24 md:py-32">
@@ -216,22 +142,22 @@ export function SkillsAndTechSection({
           subtitle="Une maîtrise complète de la chaîne applicative : interfaces soignées, APIs robustes, bases de données relationnelles et applications mobiles."
         />
 
-        {skillGroups.length > 0 && (
+        {Object.keys(groupedSkills).length > 0 && (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {skillGroups.map((group, groupIdx) => (
-              <Reveal key={group.id} delay={groupIdx * 0.08}>
+            {Object.entries(groupedSkills).map(([category, list], groupIdx) => (
+              <Reveal key={category} delay={groupIdx * 0.08}>
                 <div className="card-surface h-full rounded-2xl p-6 sm:p-7">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
                     <h3 className="font-display text-lg font-bold text-white sm:text-xl">
-                      {group.label}
+                      {category}
                     </h3>
                     <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
-                      {group.skills.length} compétences
+                      {list.length} domaines
                     </span>
                   </div>
 
                   <div className="space-y-5">
-                    {group.skills.map((skill) => (
+                    {list.map((skill) => (
                       <div key={skill.id} className="space-y-2">
                         <div className="flex items-baseline justify-between gap-2">
                           <span className="text-sm font-semibold text-zinc-100">{skill.name}</span>
@@ -262,22 +188,19 @@ export function SkillsAndTechSection({
           </div>
         )}
 
-        {technologyGroups.length > 0 && (
+        {validTechnologies.length > 0 && (
           <Reveal delay={0.15} className="mt-10 sm:mt-14">
             <div className="rounded-2xl border border-white/10 bg-[#0e1012] p-5 sm:p-7">
               <p className="mb-6 font-mono text-[11px] font-semibold tracking-[0.2em] text-emerald-400 uppercase">
                 Stack & Outils au quotidien
               </p>
               <div className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-                {technologyGroups.map((group) => (
+                {visibleTechnologyGroups.map((group) => (
                   <div key={group.id} className="min-w-0">
                     <h3
                       className={`mb-3 flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase ${group.headingClass}`}
                     >
-                      <span
-                        className={`size-1.5 shrink-0 rounded-full ${group.dotClass}`}
-                        aria-hidden="true"
-                      />
+                      <span className={`size-1.5 shrink-0 rounded-full ${group.dotClass}`} aria-hidden="true" />
                       {group.label}
                     </h3>
                     <div className="flex flex-wrap gap-2">
